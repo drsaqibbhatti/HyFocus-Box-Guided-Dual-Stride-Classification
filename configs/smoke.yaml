@@ -1,0 +1,4 @@
+# A two-minute run that only checks that the whole pipeline works. Not for results.
+iters: 60
+batch: 4
+eval_every: 60

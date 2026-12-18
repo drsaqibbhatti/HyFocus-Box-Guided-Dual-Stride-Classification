@@ -1,0 +1,9 @@
+numpy
+torch>=2.0
+opencv-python-headless
+pyyaml
+# optional: ONNX export and its check
+onnx
+onnxruntime
+# optional: tests
+pytest

@@ -1,0 +1,20 @@
+# HyFocus training configuration (the values of the shipped model).
+iters: 3000            # training steps
+batch: 8               # windows per step
+window: 256            # training window in pixels (inference runs on the whole image, any size)
+crop: 64               # full-resolution crop around a box for the low-stride path
+lr: 0.002
+weight_decay: 0.0001
+p_defect: 0.6          # share of windows that contain a labelled defect
+p_own_box: 0.5         # share of defect boxes pooled with the model's own box instead of the labelled one
+rest_weight: 0.2       # pooling weight of everything outside the box (the box gets 1 - rest_weight)
+widths: [32, 64, 96]           # strided path, channels at stride 4 / 8 / 16
+detail_widths: [16, 32, 64]    # low-stride path, channels per stage
+detail_strides: [1, 2, 2]      # low-stride path, stride per stage (total 4)
+topk: 3                # boxes the model proposes per image
+eval_every: 500
+overkill_limit: 0.02   # the "low_escape" threshold keeps validation overkill at or under this
+ok_class: ok           # name of the defect-free class in labels.csv
+cache: true            # keep all images in memory; set false for a dataset that does not fit (images are then read from disk)
+seed: 0
+threads: 0             # 0 = PyTorch default

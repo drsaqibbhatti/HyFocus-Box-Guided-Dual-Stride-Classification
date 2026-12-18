@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyfocus"
+version = "0.1.0"
+description = "HyFocus: box-guided, dual-stride classification of images with a very small defect"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "torch>=2.0", "opencv-python-headless", "pyyaml"]
+
+[project.optional-dependencies]
+onnx = ["onnx", "onnxruntime"]
+test = ["pytest", "onnx", "onnxruntime"]
+
+[project.scripts]
+hyfocus = "hyfocus.cli:main"
+
+[tool.setuptools]
+packages = ["hyfocus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
